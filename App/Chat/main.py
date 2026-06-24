@@ -30,7 +30,7 @@ def responder_apollo(chat_id: int, texto: str) -> str:
     return resposta
 
 if __name__ == "__main__":
-    user_id = "terminal"
+    user_id = "1234567890"  # ID do usuário para teste
 
     print("=== Apollo IA iniciado ===")
     print("Digite sua mensagem ou 'sair' para encerrar.\n")
