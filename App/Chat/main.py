@@ -1,0 +1,53 @@
+from App.Chat.RAG_TEMPLATE import Rag_template
+from App.Chat.IA_LLM import chamar_agente_llm
+
+from App.Data.querys import salvar_conversa
+
+historicos_por_usuario = {}
+
+
+def get_history(user_id: str):
+    if user_id not in historicos_por_usuario:
+        historicos_por_usuario[user_id] = [
+            {"role": "system", "content": Rag_template.strip()}
+        ]
+
+    return historicos_por_usuario[user_id]
+
+
+def responder_apollo(chat_id: int, texto: str) -> str:
+    user_id = str(chat_id)
+    history = get_history(user_id)
+
+    # Salva a mensagem recebida do usuário
+    salvar_conversa(usuario="usuario", chat_id=chat_id, conversa=texto)
+
+    resposta = chamar_agente_llm(history=history, texto_usuario=texto, chat_id=user_id)
+
+    # Salva a resposta da IA
+    salvar_conversa(usuario="apollo", chat_id=chat_id, conversa=resposta)
+
+    return resposta
+
+if __name__ == "__main__":
+    user_id = "terminal"
+
+    print("=== Apollo IA iniciado ===")
+    print("Digite sua mensagem ou 'sair' para encerrar.\n")
+
+    while True:
+        texto = input("Você: ").strip()
+
+        if texto.lower() in ["sair", "exit", "quit"]:
+            print("Apollo: Até mais!")
+            break
+
+        if not texto:
+            continue
+
+        try:
+            resposta = responder_apollo(user_id, texto)
+            print(f"Apollo: {resposta}\n")
+
+        except Exception as e:
+            print(f"Erro ao chamar Apollo: {e}\n")
