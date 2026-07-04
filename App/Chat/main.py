@@ -19,18 +19,28 @@ def responder_apollo(chat_id: int, texto: str) -> str:
     user_id = str(chat_id)
     history = get_history(user_id)
 
-    # Salva a mensagem recebida do usuário
-    salvar_conversa(usuario="usuario", chat_id=chat_id, conversa=texto)
+    salvar_conversa(
+        usuario="usuario",
+        chat_id=chat_id,
+        conversa=texto,
+    )
 
-    resposta = chamar_agente_llm(history=history, texto_usuario=texto, chat_id=user_id)
+    resposta = chamar_agente_llm(
+        history=history,
+        texto_usuario=texto,
+        chat_id=user_id,
+    )
 
-    # Salva a resposta da IA
-    salvar_conversa(usuario="apollo", chat_id=chat_id, conversa=resposta)
+    salvar_conversa(
+        usuario="apollo",
+        chat_id=chat_id,
+        conversa=resposta,
+    )
 
     return resposta
 
 if __name__ == "__main__":
-    user_id = "1234567890"  # ID do usuário para teste
+    user_id = "1234567891"  # ID do usuário para teste
 
     print("=== Apollo IA iniciado ===")
     print("Digite sua mensagem ou 'sair' para encerrar.\n")

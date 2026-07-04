@@ -65,3 +65,8 @@ def pegar_token_google_calendar(chat_id: int):
         return None
     finally:
         db_pegar_token.close()
+
+if __name__ == "__main__":
+    # Teste de salvar e pegar token do Google Calendar
+  
+    print(pegar_token_google_calendar(1234567890))

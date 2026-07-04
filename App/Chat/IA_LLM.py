@@ -21,14 +21,8 @@ if not MODEL:
 client = Mistral(api_key=api_key)
 
 NAMES_TO_FUNCTIONS = {
-    "set_conta_tool": set_conta_tool,
-    "get_valor_total_contas_tool": get_valor_total_contas_tool,
-    "get_contas_detalhada_tool": get_contas_detalhada_tool,
-    "remove_conta_tool": remove_conta_tool,
-    "altera_conta_tool": altera_conta_tool,
-    "agenda_evento_tool": agenda_evento_tool,
-    "data_atual_tool": data_atual_tool,
-    "todo_compromissos_tool": todo_compromissos_tool,
+"criar_evento_google_tool": criar_evento_google_tool,
+"data_atual_tool": data_atual_tool,
 }
 
 
