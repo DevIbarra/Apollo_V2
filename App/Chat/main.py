@@ -1,7 +1,8 @@
-from App.Chat.RAG_TEMPLATE import Rag_template
+
 from App.Chat.IA_LLM import chamar_agente_llm
 
 from App.Data.querys import salvar_conversa
+from App.Utils.Ferramenta import carrega_Base_de_conhecimento
 
 historicos_por_usuario = {}
 
@@ -9,7 +10,7 @@ historicos_por_usuario = {}
 def get_history(user_id: str):
     if user_id not in historicos_por_usuario:
         historicos_por_usuario[user_id] = [
-            {"role": "system", "content": Rag_template.strip()}
+            {"role": "system", "content": carrega_Base_de_conhecimento()},
         ]
 
     return historicos_por_usuario[user_id]

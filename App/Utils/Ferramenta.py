@@ -2,10 +2,11 @@ from decimal import Decimal
 from datetime import datetime, date, time
 from typing import Optional
 from zoneinfo import ZoneInfo
+from functools import lru_cache
 
 from datetime import datetime, timedelta, date, time
 from App.Api.Google import criar_evento_google
-#from App.Log.Logs import ferramentas_logger
+from App.Logs.Logs import ferramentas_logger
 from App.Data.querys import *
 from App.Api.Google import criar_link_autorizacao_google
 
@@ -38,6 +39,8 @@ def criar_evento_google_tool(titulo: str, inicio: str, descricao: str = "", dura
                 ),
             }
 
+        ferramentas_logger.info(f"Evento criado com sucesso no Google Calendario, chat_id: {chat_id}")
+
         return criar_evento_google(
             titulo=titulo,
             inicio=inicio,
@@ -47,6 +50,9 @@ def criar_evento_google_tool(titulo: str, inicio: str, descricao: str = "", dura
         )
 
     except Exception as erro:
+
+        ferramentas_logger.exception(f"Erro ao criar evento no Google Calendar, chat_id: {chat_id}")
+
         return {
             "sucesso": False,
             "mensagem": f"Erro ao criar evento no Google Calendar: {erro}",
@@ -61,15 +67,18 @@ def data_atual_tool():
         "datetime": agora.isoformat()          # completo
     }
 
+@lru_cache(maxsize=1)
+def carrega_Base_de_conhecimento():
+    try:
+        with open("Base_Conhecimento.md", "r", encoding="utf-8") as arquivo:
+            conteudo = arquivo.read()
+            ferramentas_logger.info("Base de conhecimento carregada com sucesso.")
+            return conteudo
+    except Exception as e:
+        ferramentas_logger.exception(f"Erro ao carregar a base de conhecimento: {e}")
 
 
 if __name__ == "__main__":
-    resultado = criar_evento_google_tool(
-        titulo="Evento de teste",
-        inicio="2026-06-28T15:00:00-03:00",
-        descricao="Teste da integração",
-        duracao_minutos=60,
-        chat_id=1928375952,
-    )
 
-    print(resultado)
+    GUIA = carrega_Base_de_conhecimento()
+    print(GUIA)
